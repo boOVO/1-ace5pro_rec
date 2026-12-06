@@ -76,6 +76,9 @@ These are the changes this fork adds on top of upstream 0.5.1 (`43ec6da`):
 - **Kept screen lock**: the decrypt page opens on start, returns to the page it came from, and can keep the screen lock in `/metadata/skyward/unlock` for the next starts; the Security section removes it.
 - **Factory reset that keeps internal storage**, alongside the upstream wipe choices.
 - **This fork's releases**: the build and release workflow packs the image on the stock recovery in `stock/hummer`, publishes it here, and Skyward's updater looks for this fork's newest release.
+- **Double-tap to wake / sleep**: two separate switches under Settings → General. Wake is off by default; when on, screen-off only turns the backlight to 0 and blacks the frame, which costs some power. Sleep is on by default and works on empty areas and the status bar; the pattern grid and buttons do not trigger it.
+- **Real battery health**: reads OPPO's `battery_soh` and shows the SOH, instead of deriving 100% from full charge and design capacity.
+- **Flashing and ADB**: on this A/B phone, flash only the current slot's `recovery_a` / `recovery_b`, then use `fastboot reboot recovery`; if a computer cannot see the phone in recovery, install its Windows USB driver first.
 
 ### The Ace 5 Pro port
 
@@ -94,6 +97,14 @@ These are the changes this fork adds on top of upstream 0.5.1 (`43ec6da`):
 | Backup and wipe | Backs up OPPO's baseband/EFS partitions (`modemst1`, `modemst2`, `fsg`, `fsc`, `persist`) and leaves the secure-world folders in /data out; wipes OPPO's log folders. |
 
 The full device configuration is in [`devices/hummer.toml`](devices/hummer.toml).
+
+## Changelog
+
+The full history is in [CHANGELOG.en.md](CHANGELOG.en.md). Recent releases:
+
+- **0.5.1-7**: the stock build is now `PKR110_15.0.0.861(CN01)`, and CI's Lint and test are fixed.
+- **0.5.1-6**: status-bar double-tap sleep, pattern-grid partial repaint, adbd fallback.
+- **0.5.1-5**: separate double-tap toggles, battery health from `battery_soh`.
 
 ## Install
 
@@ -244,6 +255,18 @@ different set of placeholders. Draw the pages in a language with
   Skyward project.
 - The image is packed for `PKR110_15.0.0.861(CN01)`. A different stock build
   may need a new port, or at least a new stock recovery partition.
+- Double-tap wake is off by default. When on, screen-off only turns the
+  backlight to 0 and blacks the frame, keeping the panel and touch controller
+  on for the next double tap, which costs some standby power.
+- Double-tap sleep works only where no control is under the finger, and on the
+  status bar; the pattern grid, buttons and list rows do not put it to sleep.
+- Battery health comes from `/sys/class/oplus_chg/battery/battery_soh`; where
+  that node is absent it falls back to full charge over design capacity.
+- If a computer cannot see the phone in recovery, install its Windows USB
+  driver; the adbd fallback in the image only makes sure adbd runs, and cannot
+  replace the driver.
+- Pattern drawing is still software-rendered. It now repaints only the grid
+  and paces frames, but it is not guaranteed to be smooth on every phone.
 - Flashing a recovery can brick the phone. Back up
   anything important first.
 
