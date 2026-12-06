@@ -1233,6 +1233,7 @@ mod tests {
             temp: Some(338),
             health: Some("Good".into()),
             cycles: Some(169),
+            soh: None,
             design: Some(5_500_000),
             full: Some(5_095_000),
             voltage: Some(4_482_000),
@@ -1243,7 +1244,7 @@ mod tests {
         assert_eq!(level(Lang::Hant, &b), "100% · 已充滿");
         assert_eq!(celsius(b.temp.unwrap()), "33.8°C");
         assert_eq!([degrees(352), degrees(400), degrees(-5)], ["35.2", "40.0", "-0.5"], "to the tenth, a whole degree too");
-        assert_eq!(wear(HANS, &b).unwrap(), "良好 · 剩余容量 93%");
+        assert_eq!(wear(HANS, &b).unwrap(), "良好 · 健康度 93%");
         assert_eq!(wear(Lang::En, &b).unwrap(), "Good · Maximum capacity 93%");
         assert_eq!(mah(b.design.unwrap()), "5500mAh");
         assert_eq!(volts(b.voltage.unwrap()), "4.48V");

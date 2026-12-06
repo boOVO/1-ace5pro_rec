@@ -1668,6 +1668,7 @@ fn nezha(cfg: &DeviceConfig) -> DeviceInfo {
             temp: Some(350),
             health: Some("Good".into()),
             cycles: Some(300),
+            soh: None,
             design: Some(6_800_000),
             full: Some(6_543_000),
             voltage: Some(4_442_000),

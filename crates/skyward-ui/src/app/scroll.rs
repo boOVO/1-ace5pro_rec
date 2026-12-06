@@ -308,6 +308,7 @@ mod tests {
             temp: Some(300),
             health: Some("Good".into()),
             cycles: Some(169),
+            soh: None,
             design: Some(5_500_000),
             full: Some(5_095_000),
             voltage: Some(4_200_000),
